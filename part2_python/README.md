@@ -13,11 +13,11 @@ part2_python/
 ├── feature_engineering.py            # Task 2: Temporal, cyclical, weather, and congestion features
 ├── visualizations.py                 # Task 3: High-resolution exploratory charts (300 DPI)
 ├── cli_app.py                        # Task 4: Interactive command-line traffic query tool
-├── notebooks/		                   # Task 1 to 4
+├── notebooks/		              # Task 1 to 4
 │   ├── pipeline.ipynb                # Task 1: Raw data ingestion, validation, and cleaning
 │   ├── feature_engineering.ipynb     # Task 2: Temporal, cyclical, weather, and congestion features
-│	├── visualizations.ipynb          # Task 3: High-resolution exploratory charts (300 DPI)
-│	├── cli_app.ipynb                 # Task 4: Interactive command-line traffic query tool
+│   ├── visualizations.ipynb          # Task 3: High-resolution exploratory charts (300 DPI)
+│   ├── cli_app.ipynb                 # Task 4: Interactive command-line traffic query tool
 ├── traffic_demand_by_hour.png        # Output Figure 1: 24-hour average traffic profile
 ├── weekday_vs_weekend_traffic.png    # Output Figure 2: Weekday vs. weekend comparison
 ├── temperature_vs_traffic.png        # Output Figure 3: Temperature (°C) vs. traffic scatter plot
