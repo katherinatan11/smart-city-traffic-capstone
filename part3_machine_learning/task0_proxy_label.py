@@ -284,7 +284,7 @@ def main():
         handlers=[
             logging.FileHandler(
                 "pipeline.log",
-                mode="a",
+                mode="w",
                 encoding="utf-8"
             ),
             logging.StreamHandler(sys.stdout)
