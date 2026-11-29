@@ -1,4 +1,4 @@
-# Intelligent Smart City Mobility Solution (`capstone_part3`)
+# Intelligent Smart City Mobility Solution (`part3_machine_learning` / `capstone_part3`)
 
 An end-to-end machine learning, deep learning, explainable AI, MLOps, and responsible AI pipeline for forecasting urban highway traffic demand, assessing compound weather-congestion risk, and generating commuter travel recommendations.
 
@@ -8,7 +8,7 @@ An end-to-end machine learning, deep learning, explainable AI, MLOps, and respon
 
 * **Source Dataset:** **Metro Interstate Traffic Volume** (westbound I-94 hourly traffic and meteorological records, 2012–2017; `engineered_traffic_features.csv` generated in Part 2).
 * **Proxy Accident-Risk Target (`high_risk`):** **No real accident or police collision dataset was used.** Because the Metro Interstate dataset contains traffic volume and weather observations without empirical crash outcomes, **Task 0** constructs a documented binary proxy target (`high_risk`) defined as:
-  \[\text{high\_risk} = (\text{Congestion} \in \{\text{High}, \text{Severe}\}) \land (\text{Severe Weather} \lor \text{Low Visibility})\]
+  $$\text{high\_risk} = (\text{Congestion} \in \{\text{High}, \text{Severe}\}) \land (\text{Severe Weather} \lor \text{Low Visibility})$$
   * **High / Severe Congestion:** `traffic_volume > median` (above the 50th percentile).
   * **Severe Weather:** `Rain`, `Snow`, `Thunderstorm`, `Squall`, or `Drizzle`.
   * **Low Visibility:** `Fog`, `Haze`, `Mist`, or `Smoke`.
@@ -17,6 +17,8 @@ An end-to-end machine learning, deep learning, explainable AI, MLOps, and respon
 ---
 
 ## Project Structure
+
+*(Note: Structured as `part3_machine_learning/` within the combined `smart-city-traffic-capstone/` portfolio; equivalent to standalone `capstone_part3/`.)*
 
 ```text
 part3_machine_learning/
@@ -69,13 +71,15 @@ part3_machine_learning/
 │   ├── task5_findings.txt                      # Human-readable commuter & logistics advisories
 │   └── task6_mlops_deployment_report.json      # FastAPI TestClient & drift alert simulation output
 └── figures/
-    ├── roc_curves.png                          # Task 1 ROC curve comparison
-    ├── actual_vs_predicted.png                 # Task 1 Random Forest actual vs. predicted scatter
-    ├── regression_model_comparison.png         # Task 1 MAE & R² bar comparison
-    ├── rf_feature_importance.png               # Task 1 Top 15 Random Forest feature importances
-    ├── classification_model_comparison.png     # Task 2 K-Means Elbow & Silhouette diagnostics
-    ├── traffic_clusters.png                    # Task 2 Traffic regime scatter plot
-    └── task3_shap_summary.png                  # Task 3 Top 12 SHAP/LIME demand drivers
+│    ├── roc_curves.png                          # Task 1 ROC curve comparison
+│    ├── actual_vs_predicted.png                 # Task 1 Random Forest actual vs. predicted scatter
+│    ├── regression_model_comparison.png         # Task 1 MAE & R² bar comparison
+│    ├── rf_feature_importance.png               # Task 1 Top 15 Random Forest feature importances
+│    ├── classification_model_comparison.png     # Task 2 K-Means Elbow & Silhouette diagnostics
+│    ├── traffic_clusters.png                    # Task 2 Traffic regime scatter plot
+│    └── task3_shap_summary.png                  # Task 3 Top 12 SHAP/LIME demand drivers
+│
+└── .gitignore
 
 ```
 
@@ -86,20 +90,22 @@ part3_machine_learning/
 1. **Python Version:** Python 3.9 or higher.
 2. **Install Core Dependencies:**
    ```bash
-   pip install numpy pandas matplotlib scikit-learn fastapi httpx pydantic reportlab
+   pip install numpy pandas matplotlib scikit-learn fastapi uvicorn httpx pydantic reportlab
    ```
 3. **Install Optional Deep Learning, Explainability, Association Rules & MLOps Libraries:**
    *(Every script includes built-in fallbacks if optional packages are not installed.)*
    ```bash
    pip install torch shap mlxtend mlflow skops
    ```
-4. **Input Dataset:** Place `engineered_traffic_features.csv` (from Part 2) in the `capstone_part3/` root directory.
+4. **Input Dataset & Large Model File Note:**
+   * Place `engineered_traffic_features.csv` (from Part 2) in the `part3_machine_learning/` (or `capstone_part3/`) root directory.
+   * Due to GitHub's 100 MB file-size limit, `outputs/random_forest_regressor.pkl` is omitted from version control and automatically regenerated locally when you run `python task1_supervised_models.py`.
 
 ---
 
 ## How to Run the Pipeline (Tasks 0–7)
 
-Execute the scripts sequentially from inside the `capstone_part3/` directory so each stage generates the models, logs, and artefacts required by downstream tasks:
+Execute the scripts sequentially from inside the `part3_machine_learning/` (or `capstone_part3/`) directory so each stage generates the models, logs, and artefacts required by downstream tasks:
 
 1. **Task 0 — Generate Documented Proxy Accident-Risk Target:**
    ```bash
