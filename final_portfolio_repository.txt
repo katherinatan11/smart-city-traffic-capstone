@@ -85,13 +85,13 @@ part3_machine_learning/
 │   ├── task5_findings.txt                      # Human-readable commuter & logistics advisories
 │   └── task6_mlops_deployment_report.json      # FastAPI TestClient & drift alert simulation output
 └── figures/
-    ├── roc_curves.png                          # Task 1 ROC curve comparison
-    ├── actual_vs_predicted.png                 # Task 1 Random Forest actual vs. predicted scatter
-    ├── regression_model_comparison.png         # Task 1 MAE & R² bar comparison
-    ├── rf_feature_importance.png               # Task 1 Top 15 Random Forest feature importances
-    ├── classification_model_comparison.png     # Task 2 K-Means Elbow & Silhouette diagnostics
-    ├── traffic_clusters.png                    # Task 2 Traffic regime scatter plot
-    └── task3_shap_summary.png                  # Task 3 Top 12 SHAP/LIME demand drivers
-
+│    ├── roc_curves.png                          # Task 1 ROC curve comparison
+│    ├── actual_vs_predicted.png                 # Task 1 Random Forest actual vs. predicted scatter
+│    ├── regression_model_comparison.png         # Task 1 MAE & R² bar comparison
+│    ├── rf_feature_importance.png               # Task 1 Top 15 Random Forest feature importances
+│    ├── classification_model_comparison.png     # Task 2 K-Means Elbow & Silhouette diagnostics
+│    ├── traffic_clusters.png                    # Task 2 Traffic regime scatter plot
+│    └── task3_shap_summary.png                  # Task 3 Top 12 SHAP/LIME demand drivers
+│
 └── .gitignore
 
