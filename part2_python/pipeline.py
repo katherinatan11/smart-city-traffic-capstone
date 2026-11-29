@@ -14,7 +14,7 @@ logger = logging.getLogger(__name__)
 # FILE CONFIGURATION
 # ============================================================
 
-CSV_FILENAME = "Metro_Interstate_Traffic_Volume"
+CSV_FILENAME = "Metro_Interstate_Traffic_Volume.csv"
 
 OUTPUT_FILENAME = "cleaned_traffic_data.csv"
 
